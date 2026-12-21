@@ -12,6 +12,8 @@ Checks:
   - sitemap lastmod values are valid dates and not in the future
   - JSON-LD blocks parse as JSON
   - no page loads brand.css or main.js twice
+  - main.js does not inject page content
+  - every icon in site.webmanifest exists
 
 Exit code 1 if any check fails.
 """
@@ -105,7 +107,7 @@ def main() -> int:
         for og in ("og:title", "og:description", "og:url", "og:image"):
             if not p.meta.get(og):
                 errors.append(f"{name}: missing {og}")
-        if not any(l.get("rel") == "canonical" for l in p.links):
+        if name not in NOINDEX_PAGES and not any(l.get("rel") == "canonical" for l in p.links):
             errors.append(f"{name}: missing canonical link")
         if p.h1_count != 1:
             errors.append(f"{name}: expected exactly one <h1>, found {p.h1_count}")
@@ -121,6 +123,8 @@ def main() -> int:
             except json.JSONDecodeError as exc:
                 errors.append(f"{name}: JSON-LD does not parse ({exc})")
         text = page.read_text(encoding="utf-8")
+        if "insertAdjacentHTML" in text or "innerHTML" in text:
+            errors.append(f"{name}: inline script injects HTML; put content in the page instead")
         for asset in ("brand.css", "main.js"):
             if text.count(asset) > 1:
                 errors.append(f"{name}: {asset} referenced more than once")
@@ -139,6 +143,18 @@ def main() -> int:
         for asset in ("styles.css", "brand.css", "main.js"):
             if asset not in text:
                 errors.append(f"{page.name}: does not load {asset}")
+
+    js = (ROOT / "assets/js/main.js").read_text(encoding="utf-8")
+    for pattern in ("insertAdjacentHTML", ".innerHTML", "replaceChildren("):
+        if pattern in js:
+            errors.append(f"main.js: uses {pattern}; content belongs in the HTML, not injected by script")
+
+    # Every file in the web manifest must exist
+    manifest = json.loads((ROOT / "site.webmanifest").read_text(encoding="utf-8"))
+    for icon in manifest.get("icons", []):
+        target = local_path(icon["src"])
+        if target is not None and not target.exists():
+            errors.append(f"site.webmanifest: icon {icon['src']} does not exist")
 
     # Sitemap
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}

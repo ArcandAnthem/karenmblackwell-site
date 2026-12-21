@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render every page at phone, tablet, and desktop widths and fail on layout problems.
 
-Requires: pip install playwright && python -m playwright install chromium
+Requires: pip install playwright pillow && python -m playwright install chromium
 Serves the repo on a local port, so it tests exactly what is in the branch.
 
 Fails when a page:
@@ -9,6 +9,7 @@ Fails when a page:
   - shows a broken image (loaded with zero width)
   - logs a JavaScript error
   - is missing the footer social links
+Also fails if any file in assets/images will not decode.
 
 Screenshots are written to ./screenshots/ (uploaded as a build artifact in CI).
 """
@@ -49,6 +50,27 @@ async def run(executable: str | None) -> int:
         if executable:
             kwargs["executable_path"] = executable
         browser = await p.chromium.launch(**kwargs)
+        # Every image file must fully decode. A truncated upload looks fine in git and
+        # browsers may show part of it, so use a strict decoder for raster images.
+        from PIL import Image  # pip install pillow
+        for f in sorted((ROOT / "assets/images").iterdir()):
+            if f.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"}:
+                try:
+                    with Image.open(f) as im:
+                        im.load()
+                except Exception as exc:  # noqa: BLE001
+                    problems.append(f"{f.relative_to(ROOT)}: image file is damaged ({exc})")
+        page = await browser.new_page()
+        await page.goto(f"http://127.0.0.1:{PORT}/404.html")
+        for f in sorted((ROOT / "assets/images").glob("*.svg")):
+            ok = await page.evaluate(
+                """src => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth > 0);
+                       i.onerror = () => r(false); i.src = src; })""",
+                "/" + str(f.relative_to(ROOT)),
+            )
+            if not ok:
+                problems.append(f"{f.relative_to(ROOT)}: SVG will not display")
+        await page.close()
         for size, (w, h) in SIZES.items():
             ctx = await browser.new_context(viewport={"width": w, "height": h})
             for name in pages:

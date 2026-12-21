@@ -33,7 +33,7 @@ jobs:
           python-version: "3.12"
       - name: Install Playwright
         run: |
-          pip install playwright==1.49.1
+          pip install playwright==1.49.1 pillow
           python -m playwright install --with-deps chromium
       - name: Render every page at three screen sizes
         run: python3 scripts/responsive_check.py

@@ -22,17 +22,23 @@ changing anything. It replaces the ad-hoc process previously run in ChatGPT.
 | `*.html` | The six public pages + `404.html` (noindex) |
 | `assets/css/styles.css` | Main stylesheet (design tokens at the top) |
 | `assets/css/brand.css` | Header logo, footer identity, social icons, small fixes |
-| `assets/js/main.js` | Nav toggle, form submit, header logo, and the Q&A ("AEO") blocks |
+| `assets/js/main.js` | Behavior only: nav toggle, contact-form submit, footer year, `/index.html` → `/` |
 | `sitemap.xml`, `robots.txt` | Search engine files |
 | `scripts/` | Checks and helpers (see below) |
 | `CHANGELOG.md` | Human-readable record of every change |
 
-### Known technical debt
+### No content injection
 
-`main.js` still **injects** the header logo and one Q&A section per page at runtime
-(`phase2Blocks`). Crawlers that don't run JavaScript (many AI answer engines) never see those
-Q&A sections. Planned fix: move them into the static HTML and delete the injection code.
-Do not add new content via JavaScript injection — put it in the HTML.
+All visible content — header logo, Q&A ("AEO") sections, footer, icons — is static HTML.
+`main.js` handles behavior only. `check_site.py` fails if `main.js` injects HTML. This matters:
+search engines and AI answer engines that don't run JavaScript must see every word.
+
+### Images
+
+`responsive_check.py` fully decodes every image in `assets/images/`. In August 2026 several files
+were committed truncated (social cards, iPhone icon, footer logo) and looked fine in git. If you add
+or replace an image, run the check. Social preview: `karen-blackwell-social-card.jpg` (1200×630);
+regenerate it if her title or positioning changes.
 
 ## Workflow (every change)
 
