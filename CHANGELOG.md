@@ -5,9 +5,8 @@ Newest first. One entry per pull request. "Content" entries change what visitors
 
 ## 2026-12-20 — Site operations foundation
 **Content**
-- Teaching page: added Cal State Long Beach (Marketing Management) to Academic Appointments;
-  appointments now show as a 2×2 grid.
-- Teaching page: added "CSUN AI Faculty Fellow, 2026–27" under a new Faculty leadership callout.
+- Teaching page: added Cal State Long Beach (Introduction to Professional Selling, Marketing
+  Management) to Academic Appointments; appointments now show as a 2×2 grid.
 - Structured data on all pages now lists Cal State Long Beach as an affiliation.
 
 **Maintenance**

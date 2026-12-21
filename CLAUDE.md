@@ -78,11 +78,15 @@ items/dimensions, scoring approach, sample sizes, or future-study plans. Describ
 
 ### Verified facts (keep consistent everywhere)
 - Teaching campuses: **Cal State LA, CSUN, Cal State Long Beach, San Diego State.**
-  CSULB course: MKTG 494 Marketing Management (Spring 2027).
-- **CSUN AI Faculty Fellow, 2026–27** (Office of Faculty Development).
+  CSULB courses: MKTG 340 Introduction to Professional Selling (Fall 2026); MKTG 494 Marketing
+  Management (Spring 2027).
 - 2026 AMA Foundation Valuing Diversity PhD Scholarship.
 - 2026–27 CSU Chancellor's Doctoral Incentive Program (CDIP) Fellow.
 - MKT 3210 Personal Selling (Cal State LA) met Quality Matters expectations; ACUE certificate.
+
+### Not public yet — do not publish until Karen says it's announced
+- CSUN AI Faculty Fellow (2027, CSUN Office of Faculty Development). Ready to add to the teaching
+  page as a "Faculty leadership" callout once announced.
 
 ### Known conflicts — don't publish until Karen resolves
 - CSUN "Most Valuable Professor" recognition: CV says 2025, site says 2026.

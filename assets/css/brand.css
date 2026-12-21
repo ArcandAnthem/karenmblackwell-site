@@ -122,11 +122,3 @@
   }
 }
 
-/* Teaching page: faculty leadership callout (sits on a blush section, so use white). */
-.callout.callout-fellow {
-  background: #fff;
-  margin-top: 1.5rem;
-}
-.callout.callout-fellow .eyebrow { margin-bottom: .5rem; }
-.callout.callout-fellow h3 { margin: 0 0 .5rem; }
-.callout.callout-fellow p:last-child { margin-bottom: 0; }
