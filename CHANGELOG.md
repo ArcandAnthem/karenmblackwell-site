@@ -3,6 +3,26 @@
 Newest first. One entry per pull request. "Content" entries change what visitors read;
 "Maintenance" entries don't.
 
+## 2026-12-21 — Static content and broken-image repair
+**Content** (no wording changes; pages look identical)
+- Q&A sections on all six pages ("What does Karen M. Blackwell study?", etc.) are now in the HTML
+  instead of being added by JavaScript, so search engines and AI answer tools can read them.
+- Header logo and name are now in the HTML on every page.
+
+**Repairs**
+- Replaced damaged image files: link-preview card (new design from the headshot), iPhone home-screen
+  icon, and Android icons. Removed three damaged files no longer used (old PNG card, header-k icon,
+  footer script logo — the source of the August broken-image box).
+- All pages now share one link-preview image with size and alt text; previously interior pages
+  pointed to a damaged PNG.
+- Web app manifest now lists PNG icons as well as the SVG.
+- 404 page: links work from any URL depth; removed its canonical tag.
+- `main.js` reduced to behavior only (from 251 to 77 lines).
+
+**Checks**
+- Image files are fully decoded on every run; damaged files fail the build.
+- Build fails if `main.js` injects page content or a manifest icon is missing.
+
 ## 2026-12-20 — Site operations foundation
 **Content**
 - Teaching page: added Cal State Long Beach (Introduction to Professional Selling, Marketing
