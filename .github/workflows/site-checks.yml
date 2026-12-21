@@ -1,0 +1,64 @@
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 15 * * 1"   # Mondays ~7–8am Pacific: catch outside links that have gone dead
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Content, SEO, and link checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check pages, metadata, local links, and sitemap
+        run: python3 scripts/check_site.py
+
+  responsive:
+    name: Phone, tablet, and desktop rendering
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Render every page at three screen sizes
+        run: python3 scripts/responsive_check.py
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/
+          retention-days: 14
+
+  external-links:
+    name: Outside links still work
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # LinkedIn and Instagram block automated checkers, so skip them.
+          args: >-
+            --no-progress
+            --exclude 'linkedin\.com'
+            --exclude 'instagram\.com'
+            --exclude 'formspree\.io'
+            --exclude 'karenmblackwell\.com'
+            './*.html'
+          fail: true

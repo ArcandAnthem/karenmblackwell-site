@@ -1,5 +1,5 @@
 (() => {
-  const BRAND_VERSION = '20260803-2032';
+  const BRAND_VERSION = '20261220';
 
   const ensureHeadLink = (rel, href, options = {}) => {
     const existing = [...document.head.querySelectorAll(`link[rel="${rel}"]`)]
@@ -131,38 +131,8 @@
     headerBrand.replaceChildren(mark, name);
   }
 
-  const socialIcons = {
-    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.2 10v7M7.2 7.1v.1M11 17v-7m0 3.1c.7-2.1 5.8-2.3 5.8 1.7V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.7" r=".8" fill="currentColor" stroke="none"/></svg>'
-  };
-
-  document.querySelectorAll('.footer-links a').forEach((link) => {
-    const href = link.getAttribute('href') || '';
-    const type = href.includes('linkedin.com') ? 'linkedin' : href.includes('instagram.com') ? 'instagram' : null;
-    if (!type || link.querySelector('.social-link-icon')) return;
-
-    const icon = document.createElement('span');
-    icon.className = 'social-link-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.innerHTML = socialIcons[type];
-    link.classList.add('social-link');
-    link.prepend(icon);
-  });
-
-  document.querySelectorAll('.footer-brand').forEach((brand) => {
-    if (brand.querySelector('img')) return;
-    const logo = document.createElement('img');
-    logo.src = 'assets/images/karen-blackwell-script-logo.webp';
-    logo.alt = 'Karen M. Blackwell';
-    logo.width = 360;
-    logo.height = 299;
-    logo.loading = 'lazy';
-    logo.decoding = 'async';
-    logo.style.width = 'min(260px, 100%)';
-    logo.style.height = 'auto';
-    logo.style.marginBottom = '.5rem';
-    brand.replaceChildren(logo);
-  });
+  // Footer social icons and the footer name are now static HTML in every page
+  // (no runtime injection), so they render even if this script fails to load.
 
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.site-nav');
