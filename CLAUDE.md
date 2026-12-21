@@ -1,0 +1,107 @@
+# karenmblackwell.com — instructions for Claude
+
+This repo is Karen M. Blackwell's personal research and teaching website. Read this file before
+changing anything. It replaces the ad-hoc process previously run in ChatGPT.
+
+## How the site is built and hosted
+
+- Plain static HTML/CSS/JS. No build step, no framework.
+- Hosted on **GitHub Pages** from the `main` branch. The domain is registered at **GoDaddy**
+  (DNS points to GitHub Pages; `CNAME` holds `karenmblackwell.com`). It is **not** on Cloudflare.
+- Merging to `main` publishes the site within a few minutes.
+- `_redirects` is a Netlify/Cloudflare file and has **no effect** on GitHub Pages. The
+  `/index.html` → `/` cleanup is done client-side in `assets/js/main.js`.
+- Contact form posts to Formspree (`collaborate.html`).
+- Google Search Console: Domain property `karenmblackwell.com`, sitemap
+  `https://karenmblackwell.com/sitemap.xml` submitted. Do not resubmit the sitemap repeatedly.
+
+### Files
+
+| Path | Purpose |
+|---|---|
+| `*.html` | The six public pages + `404.html` (noindex) |
+| `assets/css/styles.css` | Main stylesheet (design tokens at the top) |
+| `assets/css/brand.css` | Header logo, footer identity, social icons, small fixes |
+| `assets/js/main.js` | Nav toggle, form submit, header logo, and the Q&A ("AEO") blocks |
+| `sitemap.xml`, `robots.txt` | Search engine files |
+| `scripts/` | Checks and helpers (see below) |
+| `CHANGELOG.md` | Human-readable record of every change |
+
+### Known technical debt
+
+`main.js` still **injects** the header logo and one Q&A section per page at runtime
+(`phase2Blocks`). Crawlers that don't run JavaScript (many AI answer engines) never see those
+Q&A sections. Planned fix: move them into the static HTML and delete the injection code.
+Do not add new content via JavaScript injection — put it in the HTML.
+
+## Workflow (every change)
+
+1. Branch from `main`: `claude/<short-description>`.
+2. Make the change in the HTML/CSS directly.
+3. If any page's **content** changed, run `python3 scripts/update_sitemap.py` (or pass page names).
+4. If `styles.css`, `brand.css`, or `main.js` changed, bump the `?v=YYYYMMDD` on **all** pages and
+   `BRAND_VERSION` in `main.js` together, so phones don't show a stale cached file.
+5. Run both checks locally; both must pass:
+   - `python3 scripts/check_site.py`
+   - `python3 scripts/responsive_check.py` (phone 390px, tablet 820px, desktop 1440px)
+6. Look at the screenshots in `screenshots/` (git-ignored) for the pages you touched.
+7. Add a line to `CHANGELOG.md`.
+8. Open a pull request. GitHub Actions re-runs the checks and attaches screenshots.
+
+### Approval rules (set by Karen, December 2026)
+
+- **Small fixes — merge without asking** once checks pass: typos, broken links, dates, sitemap
+  dates, accessibility fixes, layout/overflow bugs, cache-version bumps, check/script upkeep.
+  Tell Karen afterward what changed.
+- **Ask first** (leave the PR open and summarize it for her): any new or reworded claim about
+  Karen (titles, roles, awards, numbers, research descriptions), new pages or sections, design
+  changes she would notice, anything about the medical-dismissal research, anything that removes
+  content.
+
+## Content rules
+
+### Identity
+- Name: **Karen M. Blackwell** (never "Karen Blackwell" alone in headings or metadata).
+- Positioning: marketing researcher, educator, and former healthcare executive studying consumer
+  behavior across healthcare experiences, systems, information, and technologies.
+- Doctoral status: **"doctoral researcher in marketing"** at Virginia Tech's Pamplin College of
+  Business, or "Ph.D. in Business (Marketing), in progress." Do not use "student" as her lead
+  identity. Do not use "Dr." or "Ph.D. candidate" unless Karen confirms her status has changed.
+- No promotional self-labels ("rising star," "leading expert," "groundbreaking," "first-ever").
+  Let specifics carry credibility.
+
+### Research disclosure boundary
+The site may name the phenomenon (medical dismissal), why it matters, and the research domain.
+It must **not** publish unpublished mechanisms, hypotheses, the measurement instrument or its
+items/dimensions, scoring approach, sample sizes, or future-study plans. Describe the measure as
+"developing," never "validated." Don't present acknowledged scholars as collaborators or endorsers.
+
+### Verified facts (keep consistent everywhere)
+- Teaching campuses: **Cal State LA, CSUN, Cal State Long Beach, San Diego State.**
+  CSULB courses: MKTG 340 Introduction to Professional Selling (Fall 2026); MKTG 494 Marketing
+  Management (Spring 2027).
+- 2026 AMA Foundation Valuing Diversity PhD Scholarship.
+- 2026–27 CSU Chancellor's Doctoral Incentive Program (CDIP) Fellow.
+- MKT 3210 Personal Selling (Cal State LA) met Quality Matters expectations; ACUE certificate.
+
+### Not public yet — do not publish until Karen says it's announced
+- CSUN AI Faculty Fellow (2027, CSUN Office of Faculty Development). Ready to add to the teaching
+  page as a "Faculty leadership" callout once announced.
+
+### Known conflicts — don't publish until Karen resolves
+- CSUN "Most Valuable Professor" recognition: CV says 2025, site says 2026.
+- Medtronic portfolio size ("$1.3B P&L" vs. "~$1.3B portfolio"): omit financial figures.
+- Research funding: a SurveyCTO grant was applied for, not awarded. Don't list it as funding.
+
+## Design rules
+- Colors come from the CSS variables in `styles.css` (burgundy `#7b0f3d`, teal `#17353c`, blush,
+  peach). Don't introduce new colors.
+- Social links: monochrome inline SVG icon **plus** a text label, inside the footer "Connect"
+  column; LinkedIn before Instagram. Never icon-only.
+- Footer name is plain text, never an image (an image here previously broke on iPhone).
+- Every change must look right at phone, tablet, and desktop widths.
+
+## Related repos (same owner)
+- `ArcandAnthem/arcandanthem-site` — Arc & Anthem agency site, hosted on **Cloudflare**.
+- `ArcandAnthem/arc-anthem-content-ops` — agency content operations.
+Each has (or will have) its own `CLAUDE.md`; don't apply this file's content rules to them.
