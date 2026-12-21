@@ -3,6 +3,12 @@
 Newest first. One entry per pull request. "Content" entries change what visitors read;
 "Maintenance" entries don't.
 
+## 2026-12-20 — Search Console follow-up
+**Maintenance**
+- Requested re-indexing of all six pages in Search Console (all were already indexed).
+- Refreshed LinkedIn's cached link preview; it now shows the new card.
+- `CLAUDE.md`: noted which Google account owns the Search Console property.
+
 ## 2026-12-21 — Static content and broken-image repair
 **Content** (no wording changes; pages look identical)
 - Q&A sections on all six pages ("What does Karen M. Blackwell study?", etc.) are now in the HTML

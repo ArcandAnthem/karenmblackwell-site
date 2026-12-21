@@ -12,8 +12,13 @@ changing anything. It replaces the ad-hoc process previously run in ChatGPT.
 - `_redirects` is a Netlify/Cloudflare file and has **no effect** on GitHub Pages. The
   `/index.html` → `/` cleanup is done client-side in `assets/js/main.js`.
 - Contact form posts to Formspree (`collaborate.html`).
-- Google Search Console: Domain property `karenmblackwell.com`, sitemap
-  `https://karenmblackwell.com/sitemap.xml` submitted. Do not resubmit the sitemap repeatedly.
+- Google Search Console: Domain property `karenmblackwell.com`, owned by the Google account
+  **karen@arcandanthem.com** (in Karen's Chrome the karenmblackwell@gmail.com account shows it as
+  "Not verified" — don't re-verify there). Sitemap `https://karenmblackwell.com/sitemap.xml`
+  submitted; do not resubmit it repeatedly. After content changes, request indexing per page via
+  the URL Inspection bar (daily quota applies). As of 2026-12-20 all six pages are indexed.
+- LinkedIn link preview: refresh with https://www.linkedin.com/post-inspector/ after changing the
+  social card or page titles.
 
 ### Files
 
